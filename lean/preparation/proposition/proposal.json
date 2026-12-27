@@ -1,0 +1,135 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a(1)=1",
+      "id": "seed",
+      "lean_fragment": "| 1 => [1]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "smallest number m",
+      "id": "minimum",
+      "lean_fragment": "sInf {m : ℕ | 1 ≤ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "not yet in the sequence",
+      "id": "unused",
+      "lean_fragment": "m ∉ xs",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "concatenations",
+      "id": "digits",
+      "lean_fragment": "x * 10 ^ (Nat.digits 10 y).length + y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n-1)",
+      "id": "previous",
+      "lean_fragment": "let x := xs.headD 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n-1)||m",
+      "id": "forward",
+      "lean_fragment": "Nat.Prime (angeliniConcat x m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "m||a(n-1)",
+      "id": "reverse",
+      "lean_fragment": "Nat.Prime (angeliniConcat m x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "at least one",
+      "id": "either",
+      "lean_fragment": "Nat.Prime (angeliniConcat x m) ∨ Nat.Prime (angeliniConcat m x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "thereafter a(n)",
+      "id": "update",
+      "lean_fragment": "angeliniNext xs :: xs",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every number",
+      "id": "domain",
+      "lean_fragment": "∀ k : ℕ, 1 ≤ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "appear in the sequence",
+      "id": "appears",
+      "lean_fragment": "∃ n : ℕ, 1 ≤ n ∧ angeliniTerm n = k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-53d04661c040fc26d0fa2904701e8dacaa7e745b",
+  "reading": {
+    "en": {
+      "contribution": "Decide whether the sequence takes every positive integer, which would make it a permutation since repeats are forbidden.",
+      "credit": "Eric Angelini proposed the permutation conjecture on August 14, 2013. N. J. A. Sloane recorded the question six days later. Alois P. Heinz corrected and extended the table. The continuation arguments by Eric M. Schmidt and N. J. A. Sloane concern the availability of further choices.",
+      "motivation": "Two cannot follow one, but it can follow three. A number can fail at many steps before a suitable predecessor appears. Can an unused number wait forever?",
+      "statement": "Start with $a(1)=1$. At each step take the smallest unused positive integer that gives a prime when written immediately before or after the previous term in decimal. Does every positive integer $k$ occur as $a(n)$ for some $n\\ge1$?",
+      "title": "Does Angelini’s prime concatenation sequence contain every positive integer?"
+    },
+    "zh": {
+      "contribution": "判断这个数列能否取遍正整数。由于每个数至多出现一次，若能取遍，就得到正整数的一个排列。",
+      "credit": "Eric Angelini 于 2013 年 8 月 14 日提出排列猜想。六天后，N. J. A. Sloane 将问题收入数列百科。Alois P. Heinz 更正并扩充了数表。Eric M. Schmidt 和 N. J. A. Sloane 的论述涉及下一项的存在性。",
+      "motivation": "二不能接在一之后，却能接在三之后。一个数可能要等许多步才遇到合适的前一项。有没有可能一直等不到？",
+      "statement": "令 $a(1)=1$。把未用正整数写在上一项的十进制表示之前或之后，只要有一个方向得到素数，这个数就合格。每步选最小的合格数。对每个正整数 $k$，是否都存在 $n\\ge1$ 使得 $a(n)=k$？",
+      "title": "Angelini 的素数拼接数列能取遍正整数吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-054633-4FB6-AngeliniPrimeConcatCoverage",
+  "review_scope": {
+    "boundary_cases": "The original post starts the domain at one. Both orders may work. Occurrence has no index bound. Zero is never requested.",
+    "correspondence": {
+      "conclusion": "Every positive integer occurs at a positive index.",
+      "correspondence": "The current term is the head of the reversed prefix. Its tail contains all earlier values. The length of the decimal digit list is independent of the order in which digits are stored. Both operands are positive, so the zero digit convention is immaterial. For any positive previous term, the cited primePrefix lemma supplies infinitely many positive right extensions. A finite used list cannot exhaust them. Thus the set tested by the infimum is nonempty, its least member is positive, and the recursion never reads a default head at a positive index. The universal quantifier ranges over positive values. For each one an arbitrary positive index is allowed. No repetition is already part of the rule.",
+      "definitions": "Both indices and terms are positive integers. Concatenation uses ordinary base ten digit strings. Every candidate is a positive integer outside the previously selected values. The previous term is the head of a list stored most recent first.",
+      "hypotheses": "For positive integers $x,y$, let $d(y)$ be the number of digits of $y$ in base ten. Write\n$$C(x,y)=x\\cdot10^{d(y)}+y.$$\nUse ordinary decimal expansions without leading zeros. Put $a(1)=1$. For $n\\ge2$, take $a(n)$ to be the least positive integer $m$ absent from $a(1),\\ldots,a(n-1)$ for which at least one of\n$$C(a(n-1),m),\\qquad C(m,a(n-1))$$\nis prime. Both may be prime. Minimize $m$ itself.",
+      "reviewer": "site-review-yQXnq-mdptPQ5CMujh0WLP8_uAMyiESqwXzUMo8zdsM",
+      "scope": "The original post starts the domain at one. Both orders may work. Occurrence has no index bound. Zero is never requested.",
+      "source_statement": "Start with $a(1)=1$. At each step take the smallest unused positive integer that gives a prime when written immediately before or after the previous term in decimal. Does every positive integer $k$ occur as $a(n)$ for some $n\\ge1$?"
+    },
+    "dependencies": "Natural numbers, base ten digit lists, powers, primality, finite lists, least elements, recursion and the existing result on prime extensions of a fixed positive prefix.",
+    "domains": "Both indices and terms are positive integers. Concatenation uses ordinary base ten digit strings. Every candidate is a positive integer outside the previously selected values. The previous term is the head of a list stored most recent first.",
+    "nonvacuity": "The first terms are one, three and two. Availability of a legal successor follows from the independent fixed prefix result. It imposes no assumption that any specific unused value will be chosen.",
+    "preparer": "site-publication-53d04661c040fc26d0fa2904701e8dacaa7e745b",
+    "reviewer": "site-review-yQXnq-mdptPQ5CMujh0WLP8_uAMyiESqwXzUMo8zdsM",
+    "source_sha256": "7b3d0b7d52dade01e8f5621dee4abbb9063b62ea0c30e737dd368d56b9513434",
+    "target_digest": "8b0bc0ba2812edbf9ebabd6182d65bfdea3372a3d8e1b34557b4c1a0aa1958ef"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Eric Angelini"
+    ],
+    "locator": "N. J. A. Sloane, OEIS A228323, revision thirty-nine, lines five and six, the selection rule and the question about every number.",
+    "path": "README.md",
+    "prior_credit": "Eric Angelini proposed the permutation conjecture on August 14, 2013. N. J. A. Sloane recorded the question six days later. Alois P. Heinz corrected and extended the table. The continuation arguments by Eric M. Schmidt and N. J. A. Sloane concern the availability of further choices.",
+    "revision": "53d04661c040fc26d0fa2904701e8dacaa7e745b",
+    "sha256": "7b3d0b7d52dade01e8f5621dee4abbb9063b62ea0c30e737dd368d56b9513434"
+  },
+  "source_digest": "7b3d0b7d52dade01e8f5621dee4abbb9063b62ea0c30e737dd368d56b9513434",
+  "sources": {
+    "README.md": {
+      "sha256": "7b3d0b7d52dade01e8f5621dee4abbb9063b62ea0c30e737dd368d56b9513434"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Digits.Defs\nimport Mathlib.Data.Nat.Prime.Defs\nimport Mathlib.Order.Lattice.Nat\n\ndef angeliniConcat (x y : ℕ) : ℕ :=\n  x * 10 ^ (Nat.digits 10 y).length + y\n\nnoncomputable def angeliniNext (xs : List ℕ) : ℕ :=\n  let x := xs.headD 0\n  sInf {m : ℕ | 1 ≤ m ∧ m ∉ xs ∧\n    (Nat.Prime (angeliniConcat x m) ∨ Nat.Prime (angeliniConcat m x))}\n\nnoncomputable def angeliniPrefix : ℕ → List ℕ\n  | 0 => []\n  | 1 => [1]\n  | n + 2 =>\n    let xs := angeliniPrefix (n + 1)\n    angeliniNext xs :: xs\n\nnoncomputable def angeliniTerm (n : ℕ) : ℕ :=\n  (angeliniPrefix n).headD 0\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 1 ≤ k → ∃ n : ℕ, 1 ≤ n ∧ angeliniTerm n = k\n",
+    "state": "preparing",
+    "target_digest": "8b0bc0ba2812edbf9ebabd6182d65bfdea3372a3d8e1b34557b4c1a0aa1958ef"
+  },
+  "target_id": "proposition"
+}
